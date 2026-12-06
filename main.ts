@@ -12,6 +12,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const entry =
   "$45,900 — Bitcoin bounced 12% to $46,700 as the quantum-panic flush cooled, but US spot ETFs lost $1.38B in December's first four sessions and with no ETF bid until Monday, thin weekend trading fades the spike back below $46,000.";
 
+// Gate: the entry must be 1-280 chars, UTF-8, not whitespace-only.
+if (entry.length === 0 || entry.length > 280 || entry.trim().length === 0) {
+  console.error(`entry invalid: ${entry.length} chars`);
+  process.exit(1);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
 console.log(entry);
